@@ -29,11 +29,11 @@ MEDIA_URL = f'/media/'
 SECRET_KEY = 'django-insecure-y7p9n31*t@s__2%9)f8&4=yekxcir9z)lt!3p$51!jpyh@vza0'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
-ALLOWED_HOSTS = ["0.0.0.0","jukbox.remllez.com","localhost","192.168.1.11","18.218.168.195"]
+ALLOWED_HOSTS = ["0.0.0.0","jukbox.remllez.com","localhost","192.168.1.11","3.137.147.61"]
 
 
 # Application definition
