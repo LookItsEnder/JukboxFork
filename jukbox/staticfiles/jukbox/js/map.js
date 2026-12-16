@@ -82,7 +82,27 @@ async function ballParts(quake) {
   return components;
 }
 
+function newEventId() {
+    if (typeof crypto.randomUUID === "function") {
+        return crypto.randomUUID();
+    }
 
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+
+    const hex = Array.from(bytes, byte =>
+        byte.toString(16).padStart(2, "0")
+    ).join("");
+
+    return [
+        hex.slice(0, 8),
+        hex.slice(8, 12),
+        hex.slice(12, 16),
+        hex.slice(16, 20),
+        hex.slice(20),
+    ].join("-");
+}
 
 async function fetchEvents(userInput, limit) {
   //baseUrl = "https://earthquake.usgs.gov"  ;
@@ -133,7 +153,7 @@ async function fetchEvents(userInput, limit) {
       const originStartTime = originTime.minus({ minutes: 5 }).toISO();
       const originEndTime = originTime.plus({ minutes: 10 }).toISO();
 
-      const eventId = crypto.randomUUID(); // Random key
+      const eventId = newEventId(); // Random key
 
       results[eventId] = {
         eventId,
