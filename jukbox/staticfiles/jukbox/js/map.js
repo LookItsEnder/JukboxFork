@@ -85,7 +85,7 @@ async function ballParts(quake) {
 
 
 async function fetchEvents(userInput, limit) {
-  //baseUrl = "https://service.iris.edu";
+  //baseUrl = "https://earthquake.usgs.gov"  ;
   //console.log("fetchEvents called with userInput:")
   if (!window.sp) {
     console.error("seisplotjs (window.sp) is not loaded.");
@@ -154,7 +154,7 @@ async function fetchEvents(userInput, limit) {
   }
 }
 
-async function quakesToStations(quakes, userInput, limit, baseUrl = "https://service.iris.edu") {
+async function quakesToStations(quakes, userInput, limit, baseUrl = "https://earthquake.usgs.gov") {
   const ret = {};
   for (let key in quakes){
     let quake = quakes[key];
@@ -169,7 +169,7 @@ async function quakesToStations(quakes, userInput, limit, baseUrl = "https://ser
 
 
 // retrns a list of five closest stations
-async function fetchClosestStations(quake, userInput, limit = 10000, baseUrl = "https://service.iris.edu") {
+async function fetchClosestStations(quake, userInput, limit = 10000, baseUrl = "https://earthquake.usgs.gov") {
   if (!window.sp) {
     console.error("seisplotjs (window.sp) is not loaded.");
     return [];
@@ -307,7 +307,7 @@ async function fetchClosestStations(quake, userInput, limit = 10000, baseUrl = "
 
 
 
-async function fetchWaveformsBulk(stations, quake, baseUrl = "https://service.iris.edu") {
+async function fetchWaveformsBulk(stations, quake, baseUrl = "https://earthquake.usgs.gov") {
   if (!window.sp) {
     console.error("seisplotjs (window.sp) is not loaded.");
     return [];
