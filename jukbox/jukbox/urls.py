@@ -29,10 +29,9 @@ urlpatterns = [
     path('record/', views.record_view, name='record-view'),
     path('stream-inline', views.stream_spectrogram_inline, name='stream-inline'),
     path('search_quakes/', views.search_quakes, name='search_quakes'),
+    path("", views.mapView, name="home"), #For Cloud Presentation.
     path('map/', views.mapView, name='mapView'),
     path('graph/', views.graph, name="graph")
-
-
 ]
 
 if settings.DEBUG:
