@@ -33,7 +33,7 @@ DEBUG = False
 
 
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
-ALLOWED_HOSTS = ["0.0.0.0","jukbox.remllez.com","localhost","192.168.1.11","77.112.22.3"]
+ALLOWED_HOSTS = ["0.0.0.0","localhost","77.112.22.3","jukboxALB-1121647867.us-east-2.elb.amazonaws.com"]
 
 
 # Application definition
@@ -50,6 +50,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "jukbox.middleware.health_check",
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
