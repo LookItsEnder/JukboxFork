@@ -189,7 +189,7 @@ async function quakesToStations(quakes, userInput, limit, baseUrl = "https://ear
 
 
 // retrns a list of five closest stations
-async function fetchClosestStations(quake, userInput, limit = 10000, baseUrl = "https://earthquake.usgs.gov") {
+async function fetchClosestStations(quake, userInput, limit = 10000, baseUrl = "https://service.earthscope.org") {
   if (!window.sp) {
     console.error("seisplotjs (window.sp) is not loaded.");
     return [];
@@ -201,7 +201,7 @@ async function fetchClosestStations(quake, userInput, limit = 10000, baseUrl = "
   // Query station metadata near quake location and time window
   try{
 
-    quakeTime = DateTime.fromISO(quake.startTime);
+    const quakeTime = DateTime.fromISO(quake.startTime);
     //const quakeStart = quakeTime.minus({ hours: 24 });
     //const quakeEnd =  quakeTime.plus({ hours: 24 });
     const quakeStart = quakeTime.minus({minutes:5})
@@ -265,7 +265,6 @@ async function fetchClosestStations(quake, userInput, limit = 10000, baseUrl = "
         //let channelCode = "BHZ";
         const matchingChannel = sta.channels.find(ch => {
           if (ch && ch.channelCode && ch.channelCode.toUpperCase().includes(userInput.channelCode.toUpperCase())){
-            channelCode = ch.channelCode;
             return true
           } else {
             return false
@@ -327,7 +326,7 @@ async function fetchClosestStations(quake, userInput, limit = 10000, baseUrl = "
 
 
 
-async function fetchWaveformsBulk(stations, quake, baseUrl = "https://earthquake.usgs.gov") {
+async function fetchWaveformsBulk(stations, quake, baseUrl = "https://service.earthscope.org") {
   if (!window.sp) {
     console.error("seisplotjs (window.sp) is not loaded.");
     return [];
@@ -344,10 +343,10 @@ async function fetchWaveformsBulk(stations, quake, baseUrl = "https://earthquake
     const locCode = location === "" ? "--" : location;
     //let start = station.startTime
     //let timeWindow = sp.util.startDuration(start, 600);
-    const query = new window.sp.fdsndataselect.DataSelectQuery();
-
-    query.baseUrl = baseUrl + "/fdsnws/dataselect/1";
-
+    const query = new window.sp.fdsndataselect.DataSelectQuery()
+      .protocol("https")
+      .host(baseUrl.replace(/^https?:\/\//, ""));
+    
     const DateTime = window.sp.luxon.DateTime;
 
     let startTime = quake.startTime;
@@ -364,7 +363,7 @@ async function fetchWaveformsBulk(stations, quake, baseUrl = "https://earthquake
         .startTime(startTime.toISO())
         .channelCode(channel)
         //.locationCode(location)
-        .locationCode(location ? location : "*")
+        .locationCode(locCode)
         .endTime(endTime.toISO());
 
       try {
