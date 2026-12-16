@@ -33,7 +33,7 @@ DEBUG = False
 
 
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
-ALLOWED_HOSTS = ["0.0.0.0","jukbox.remllez.com","localhost","192.168.1.11","3.137.147.61"]
+ALLOWED_HOSTS = ["0.0.0.0","jukbox.remllez.com","localhost","192.168.1.11","77.112.22.3"]
 
 
 # Application definition
